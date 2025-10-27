@@ -77,6 +77,21 @@ dependencies {
     
     // JaCoCo para cobertura de código
     implementation("org.jacoco:org.jacoco.core:0.8.8")
+    
+    // Cucumber para testes BDD
+    testImplementation("io.cucumber:cucumber-java:7.14.0")
+    testImplementation("io.cucumber:cucumber-junit:7.14.0")
+    testImplementation("io.cucumber:cucumber-core:7.14.0")
+    testImplementation("io.cucumber:cucumber-android:4.3.0")
+    
+    // Mockito para mocks
+    testImplementation("org.mockito:mockito-core:5.5.0")
+    testImplementation("org.mockito.kotlin:mockito-kotlin:5.1.0")
+    
+    // REST Assured para testes de API
+    testImplementation("io.rest-assured:rest-assured:5.3.2")
+    testImplementation("io.rest-assured:json-path:5.3.2")
+    testImplementation("org.hamcrest:hamcrest:2.2")
 }
 
 // Configuração do JaCoCo
@@ -86,7 +101,7 @@ jacoco {
 
 tasks.withType<Test> {
     configure<JacocoTaskExtension> {
-        isEnabled = true
+        isEnabled = false  // Desabilitado devido a incompatibilidade com Java 22
         destinationFile = file("$buildDir/jacoco/testDebugUnitTest.exec")
         classDumpDir = file("$buildDir/jacoco/classpathdumps")
     }

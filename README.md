@@ -8,10 +8,37 @@ O **CompareJa** é uma aplicação Android desenvolvida em Kotlin com Jetpack Co
 
 - **Frontend:** Android (Kotlin + Jetpack Compose)
 - **Build System:** Gradle
-- **Testes:** JUnit + Espresso
+- **Testes:** JUnit + Espresso + Cucumber (BDD)
 - **CI/CD:** GitHub Actions
 - **Containerização:** Docker + Docker Compose
 - **Deploy:** GitHub Artifacts (APK downloads)
+
+## 🧪 Testes Automatizados BDD
+
+O projeto implementa **19 cenários de teste BDD** com Gherkin/Cucumber, validando:
+
+- ✅ Busca de produtos (3 cenários)
+- ✅ Comparação de preços (4 cenários)
+- ✅ Navegação por categorias (4 cenários)
+- ✅ Integração com API (4 cenários)
+- ✅ Indicadores ESG (4 cenários)
+
+**Total de testes:** 34 (19 BDD + 15 de API)
+
+### Executar Testes
+
+```bash
+# Todos os testes
+./gradlew test
+
+# Apenas testes BDD
+./gradlew test --tests "CucumberTestRunner"
+
+# Com script facilitado
+./scripts/run-tests.sh
+```
+
+**Documentação completa:** [TESTES_README.md](app/TESTES_README.md)
 
 ## 🚀 Como Executar Localmente com Docker
 

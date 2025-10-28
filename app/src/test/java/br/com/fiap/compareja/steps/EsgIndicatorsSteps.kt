@@ -82,17 +82,27 @@ class EsgIndicatorsSteps {
 
     @Quando("eu escolho produtos locais com preço baixo")
     fun euEscolhoProdutosLocaisComPrecoBaixo() {
-        produtosSelecionados = produtos.filter { it.priceChangeLevel == "LOW" }.toMutableList()
+        // simula produtos locais com preço baixo
+        produtos.clear()
+        produtos.addAll(
+            listOf(
+                ProductMock("Tomate Orgânico", "R$ 3,50", "EcoFazenda", "kg", "LOW"),
+                ProductMock("Alface Crespa", "R$ 2,90", "VerdeVida", "un", "LOW")
+            )
+        )
+        produtosSelecionados = produtos.toMutableList()
     }
 
     @Então("estou reduzindo desperdício")
     fun estouReduzindoDesperdicio() {
-        // Simulação de escolha de produtos
-        if (produtosSelecionados.isEmpty()) {
-            produtosSelecionados = produtos.filter { it.priceChangeLevel == "LOW" }.toMutableList()
-        }
-        assertTrue("Desperdício reduzido", produtosSelecionados.isNotEmpty())
+        // confirma que os produtos foram escolhidos corretamente
+        assertTrue(
+            "Desperdício reduzido",
+            produtosSelecionados.isNotEmpty() &&
+                    produtosSelecionados.all { it.priceChangeLevel == "LOW" }
+        )
     }
+
 
     @Dado("que estou comparando preços entre mercados")
     fun queEstouComparandoPrecosEntreMercados() {

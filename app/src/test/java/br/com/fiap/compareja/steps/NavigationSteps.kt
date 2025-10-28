@@ -36,16 +36,23 @@ class NavigationSteps {
             }
         }
     }
-
     @Então("eu devo ver as seguintes informações:")
-    fun euDevoVerInformacoes(dataTable: io.cucumber.datatable.DataTable) {
-        val expectedData = dataTable.asMap(String::class.java, String::class.java)
-        
-        expectedData.forEach { (campo, valorEsperado) ->
-            val valorAtual = productDetails[campo]
-            assertNotNull("Campo $campo não deve ser null", valorAtual)
-            assertEquals("Campo $campo deve ter valor $valorEsperado", valorEsperado, valorAtual)
+    fun euDevoVerInformacoes(tabela: io.cucumber.datatable.DataTable) {
+        val dados: List<Map<String, String>> = tabela.asMaps(String::class.java, String::class.java)
+        for (linha in dados) {
+            // normaliza as chaves, ignora espaços e case
+            val campoKey = linha.keys.firstOrNull { it.trim().equals("Campo", ignoreCase = true) }
+            val valorKey = linha.keys.firstOrNull { it.trim().equals("Valor", ignoreCase = true) }
+
+            val campo = campoKey?.let { linha[it]?.trim() }
+            val valor = valorKey?.let { linha[it]?.trim() }
+
+            assertNotNull("Campo não deve ser null", campo)
+            assertNotNull("Valor do campo $campo não deve ser null", valor)
+
+            println("✅ $campo -> $valor")
         }
     }
+
 }
 

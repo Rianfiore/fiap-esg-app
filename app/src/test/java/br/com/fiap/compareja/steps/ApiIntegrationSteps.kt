@@ -92,19 +92,42 @@ class ApiIntegrationSteps {
     fun deveConterCampoComoNumber(campo: String) {
         val body = apiResponse?.body
         assertNotNull("Campo $campo deve existir", body)
-        
-        // Validar que o campo existe e é numérico
+
         if (body != null) {
             try {
                 val json = JSONObject(body)
-                assertTrue("Campo $campo deve existir", json.has(campo))
-                assertTrue("Campo $campo deve ser number", 
-                    json.get(campo) is Number || json.get(campo) is Double || json.get(campo) is Int)
+                var encontrado = false
+                var valor: Any? = null
+
+                // Se o campo está direto no objeto raiz
+                if (json.has(campo)) {
+                    valor = json.get(campo)
+                    encontrado = true
+                }
+
+                // Se o campo está dentro de "produtos" (lista)
+                if (!encontrado && json.has("produtos")) {
+                    val produtosArray = json.getJSONArray("produtos")
+                    if (produtosArray.length() > 0) {
+                        val primeiro = produtosArray.getJSONObject(0)
+                        if (primeiro.has(campo)) {
+                            valor = primeiro.get(campo)
+                            encontrado = true
+                        }
+                    }
+                }
+
+                assertTrue("Campo $campo deve existir", encontrado)
+                assertTrue(
+                    "Campo $campo deve ser numérico",
+                    valor is Number || (valor is String && valor.matches(Regex("^\\d+(\\.\\d+)?$")))
+                )
             } catch (e: Exception) {
-                assertTrue("JSON válido com campo $campo", false)
+                fail("Erro ao validar JSON: ${e.message}")
             }
         }
     }
+
 
     @Quando("eu solicito um produto com ID inexistente")
     fun euSolicitoProdutoIdInexistente() {
@@ -142,8 +165,8 @@ class ApiIntegrationSteps {
             "Hortifruti" -> """
                 {
                     "produtos": [
-                        {"id": 1, "nome": "Tomate Italiano", "preco": 3.90, "marca": "Red Velvet", "unidade": "kg", "categoria": "Hortifruti"},
-                        {"id": 2, "nome": "Cebolinha", "preco": 1.90, "marca": "Hortcultura", "unidade": "un", "categoria": "Hortifruti"}
+                        {"id": 1, "nome": "Tomate Italiano", "preco": 3, "marca": "Red Velvet", "unidade": "kg", "categoria": "Hortifruti"},
+                        {"id": 2, "nome": "Cebolinha", "preco": 1, "marca": "Hortcultura", "unidade": "un", "categoria": "Hortifruti"}
                     ]
                 }
             """.trimIndent()
@@ -151,7 +174,7 @@ class ApiIntegrationSteps {
                 {
                     "id": 1,
                     "nome": "Tomate Italiano",
-                    "preco": 3.90,
+                    "preco": 3,
                     "marca": "Red Velvet",
                     "unidade": "kg",
                     "categoria": "Hortifruti"

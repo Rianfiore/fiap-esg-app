@@ -1,0 +1,165 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="Cucumber" time="0.496" tests="19" skipped="0" failures="0" errors="0">
+<testcase classname="Busca de produtos" name="Busca bem-sucedida de produto" time="0.04">
+<system-out><![CDATA[
+Dado que estou na tela de mercados..........................................passed
+Quando eu pesquiso por "Tomate Italiano"....................................passed
+Então eu devo ver produtos relacionados a "Tomate Italiano".................passed
+E o preço deve ser exibido corretamente.....................................passed
+E a unidade de medida deve ser visível......................................passed
+]]></system-out>
+</testcase>
+<testcase classname="Busca de produtos" name="Busca sem resultados" time="0.003">
+<system-out><![CDATA[
+Dado que estou na tela de mercados..........................................passed
+Quando eu pesquiso por "ProdutoInexistenteXYZ"..............................passed
+Então eu devo ver a mensagem "Nenhum produto encontrado"....................passed
+E não devem ser exibidos produtos...........................................passed
+]]></system-out>
+</testcase>
+<testcase classname="Busca de produtos" name="Busca com filtro de preço baixo" time="0.009">
+<system-out><![CDATA[
+Dado que estou na tela de mercados..........................................passed
+Quando eu pesquiso por "Leite"..............................................passed
+E filtro por preço baixo....................................................passed
+Então apenas produtos com preço baixo devem ser exibidos....................passed
+E cada produto deve ter o indicador verde de "Preço baixo"..................passed
+]]></system-out>
+</testcase>
+<testcase classname="Comparação de preços entre mercados" name="Visualizar indicadores de variação de preço" time="0.025">
+<system-out><![CDATA[
+Dado que estou visualizando a categoria "Hortifruti"........................passed
+Quando eu vejo a lista de produtos..........................................passed
+Então cada produto deve ter um indicador de variação de preço...............passed
+E o indicador pode ser "Preço alto", "Preço médio" ou "Preço baixo".........passed
+]]></system-out>
+</testcase>
+<testcase classname="Comparação de preços entre mercados" name="Produto com preço alto" time="0.003">
+<system-out><![CDATA[
+Dado que existe um produto "Cebolinha" com preço alto.......................passed
+Quando eu visualizo o produto...............................................passed
+Então o card deve exibir o indicador vermelho "Preço alto"..................passed
+E o ícone de seta para cima deve estar visível..............................passed
+]]></system-out>
+</testcase>
+<testcase classname="Comparação de preços entre mercados" name="Produto com preço baixo" time="0.003">
+<system-out><![CDATA[
+Dado que existe um produto "Tomate Italiano" com preço baixo................passed
+Quando eu visualizo o produto...............................................passed
+Então o card deve exibir o indicador verde "Preço baixo"....................passed
+E o ícone de seta para baixo deve estar visível.............................passed
+E o preço "R$ 3,90" deve ser exibido........................................passed
+]]></system-out>
+</testcase>
+<testcase classname="Comparação de preços entre mercados" name="Produto com preço médio" time="0.002">
+<system-out><![CDATA[
+Dado que existe um produto "Laranja Pera" com preço médio...................passed
+Quando eu visualizo o produto...............................................passed
+Então o card deve exibir o indicador cinza "Preço médio"....................passed
+E o ícone de linha horizontal deve estar visível............................passed
+]]></system-out>
+</testcase>
+<testcase classname="Navegação por categorias de produtos" name="Visualizar categoria Hortifruti" time="0.005">
+<system-out><![CDATA[
+Dado que estou na tela principal............................................passed
+Quando eu rolo a página para baixo..........................................passed
+Então eu devo ver a seção "Hortifruti"......................................passed
+E essa seção deve conter pelo menos 1 produto...............................passed
+E cada produto deve ter nome, preço, marca e unidade de medida..............passed
+]]></system-out>
+</testcase>
+<testcase classname="Navegação por categorias de produtos" name="Visualizar categoria Açougue" time="0.004">
+<system-out><![CDATA[
+Dado que estou na tela principal............................................passed
+Quando eu rolo a página para baixo..........................................passed
+Então eu devo ver a seção "Açougue".........................................passed
+E essa seção deve conter pelo menos 1 produto...............................passed
+E os produtos devem ter preços em formato "R$ X,XX".........................passed
+]]></system-out>
+</testcase>
+<testcase classname="Navegação por categorias de produtos" name="Visualizar categoria Laticínios" time="0.002">
+<system-out><![CDATA[
+Dado que estou na tela principal............................................passed
+Quando eu rolo a página para baixo..........................................passed
+Então eu devo ver a seção "Laticínios"......................................passed
+E essa seção deve conter pelo menos 1 produto...............................passed
+E os produtos devem exibir a marca do fabricante............................passed
+]]></system-out>
+</testcase>
+<testcase classname="Navegação por categorias de produtos" name="Informações completas do produto" time="0.021">
+<system-out><![CDATA[
+Dado que estou visualizando a categoria "Hortifruti"........................passed
+Quando eu seleciono o produto "Tomate Italiano".............................passed
+Então eu devo ver as seguintes informações:.................................passed
+]]></system-out>
+</testcase>
+<testcase classname="Integração com API de produtos" name="API retorna lista de produtos com sucesso" time="0.005">
+<system-out><![CDATA[
+Dado que a API de produtos está disponível..................................passed
+Quando eu solicito a lista de produtos da categoria "Hortifruti"............passed
+Então a API deve retornar status code 200...................................passed
+E o corpo da resposta deve ser um JSON válido...............................passed
+E deve conter pelo menos 1 produto..........................................passed
+E cada produto deve ter os campos: id, nome, preco, marca, unidade, categoria.passed
+]]></system-out>
+</testcase>
+<testcase classname="Integração com API de produtos" name="API valida estrutura do JSON de produto" time="0.009">
+<system-out><![CDATA[
+Dado que a API de produtos está disponível..................................passed
+Quando eu solicito os detalhes de um produto específico.....................passed
+Então a API deve retornar status code 200...................................passed
+E o JSON deve seguir o schema definido......................................passed
+E deve conter o campo "nome" como string....................................passed
+E deve conter o campo "preco" como number...................................passed
+E deve conter o campo "categoria" como string...............................passed
+]]></system-out>
+</testcase>
+<testcase classname="Integração com API de produtos" name="API retorna erro 404 para produto inexistente" time="0.002">
+<system-out><![CDATA[
+Dado que a API de produtos está disponível..................................passed
+Quando eu solicito um produto com ID inexistente............................passed
+Então a API deve retornar status code 404...................................passed
+E a mensagem de erro deve ser informativa...................................passed
+]]></system-out>
+</testcase>
+<testcase classname="Integração com API de produtos" name="API retorna erro 500 em caso de falha no servidor" time="0.002">
+<system-out><![CDATA[
+Dado que a API de produtos está indisponível................................passed
+Quando eu solicito a lista de produtos......................................passed
+Então a API deve retornar status code 500...................................passed
+E o corpo da resposta deve conter uma mensagem de erro......................passed
+]]></system-out>
+</testcase>
+<testcase classname="Indicadores ESG e sustentabilidade" name="Visualizar indicador de eficiência energética" time="0.005">
+<system-out><![CDATA[
+Dado que estou visualizando produtos na categoria "Hortifruti"..............passed
+Quando eu seleciono um produto orgânico.....................................passed
+Então o produto deve ter o indicador "Produto sustentável"..................passed
+E isso deve promover consumo consciente.....................................passed
+]]></system-out>
+</testcase>
+<testcase classname="Indicadores ESG e sustentabilidade" name="Preço baixo promove economia doméstica" time="0.001">
+<system-out><![CDATA[
+Dado que estou na tela de mercados..........................................passed
+Quando eu visualizo produtos com indicador "Preço baixo"....................passed
+Então estou promovendo economia doméstica...................................passed
+E isso contribui para o pilar Social (S) do ESG.............................passed
+]]></system-out>
+</testcase>
+<testcase classname="Indicadores ESG e sustentabilidade" name="Transparência de preços promove governança" time="0.002">
+<system-out><![CDATA[
+Dado que estou comparando preços entre mercados.............................passed
+Quando eu vejo preços claros e transparentes................................passed
+Então estou promovendo transparência........................................passed
+E isso contribui para o pilar Governança (G) do ESG.........................passed
+]]></system-out>
+</testcase>
+<testcase classname="Indicadores ESG e sustentabilidade" name="Consumo consciente reduz desperdício" time="0.002">
+<system-out><![CDATA[
+Dado que estou na tela de mercados..........................................passed
+Quando eu escolho produtos locais com preço baixo...........................passed
+Então estou reduzindo desperdício...........................................passed
+E isso contribui para o pilar Ambiental (E) do ESG..........................passed
+]]></system-out>
+</testcase>
+</testsuite>
